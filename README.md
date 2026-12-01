@@ -3,15 +3,18 @@
 A native Quattro/Quickshell active-window widget with the focused
 application's actual desktop icon and its window title.
 
-![Bar strips with the Active Window widget, titled and icon-only, and its right-click appearance panel](preview.png)
+![The Active Window widget in a stand-in Omarchy bar on the Everforest wallpaper, showing a made-up Typora document, with its right-click appearance panel open](preview.png)
 
-The preview shows the actual widget and appearance panel, rendered in an
-isolated offscreen capture host with a synthetic window title and workspaces,
-over Omarchy's Ristretto wallpaper. The icons come from installed desktop
-entries (Typora, and Files at 0% saturation in icon-only mode). To regenerate
-it on an Omarchy machine, run `tools/capture/capture.py`; it refuses a
-software-rendered capture, then `tools/capture/compose.py` lays the renders
-out large enough to read in the marketplace card's crop.
+![The widget's bar section in the Everforest, Tokyo Night, Gruvbox and Catppuccin Latte themes, the last one icon-only, all with made-up window titles](preview-bar.png)
+
+The previews show the actual widget and appearance panel, loaded the way
+Omarchy's shell loads plugins, in a stand-in for the Omarchy bar. The windows
+and workspaces are synthetic: the widget is fed a made-up window title instead
+of Hyprland's active window, and the icons are those of installed apps
+(Typora, Chromium and Obsidian) from the system icon theme. Each image uses a
+stock Omarchy theme generated into a throwaway home directory. To regenerate
+them on an Omarchy machine, run `scripts/render-preview.py` in a Wayland
+session; the bar is on screen for a few seconds while it renders.
 
 Icon lookup uses three pieces of runtime information, in order to handle both
 normal applications and Chromium web apps:
